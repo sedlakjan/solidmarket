@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 221 66" role="img" aria-label="SOLID MARKET"><path fill="#1246d4" d="M32 0 60 16v12L32 12 14 22v5l32 18-11 6L3 33V16z"/><path fill="#1246d4" d="M32 66 3 50V38l29 16 17-10v-5L18 21l11-6 31 18v17z"/><g fill="#101e38" transform="translate(71 5) skewX(-7)" fill-rule="evenodd">
+<path d="M30 0v8H12q-2 0-2 2t2 2h9q10 0 10 10t-10 10H0v-8h19q2 0 2-2t-2-2h-9Q0 20 0 10T10 0z"/>
+<path d="M44 0H57Q68 0 68 11v10q0 11-11 11H44q-11 0-11-11V11Q33 0 44 0ZM47 8q-4 0-4 4v8q0 4 4 4h7q4 0 4-4v-8q0-4-4-4Z"/>
+<path d="M71 0h10v24h17v8H71zM101 0h10v32h-10zM115 0h20q13 0 13 13v6q0 13-13 13h-20zm10 8v16h8q5 0 5-5v-6q0-5-5-5z"/>
+<g transform="translate(0 37) scale(1.032 1)">
+<path d="M0 19V0h7l5 8 5-8h7v19h-6V8l-6 9-6-9v11zM27 19l8-19h8l8 19h-7l-1-3h-8l-1 3zm9.5-7.5h5L39 5zM54 19V0h13q7 0 7 7 0 4-4 6l5 6h-8l-4-5h-3v5zm6-14v4h6q2 0 2-2t-2-2zM78 0h6v7l7-7h8l-9 9 10 10h-9l-7-8v8h-6zM103 0h18v5h-12v2.3h11v4.4h-11V14h12v5h-18zM124 0h20v5h-7v14h-6V5h-7z"/>
+</g></g></svg>

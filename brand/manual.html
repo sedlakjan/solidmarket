@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>SOLID MARKET · Dizajn manuál</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="znak.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+@page{size:A4 landscape;margin:0}
+body{background:#dce1ea;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet{width:297mm;height:210mm;padding:16mm 18mm 14mm;position:relative;margin:20px auto;background:#fff;overflow:hidden;break-after:page}
+.sheet:last-child{break-after:auto}
+@media print{body{background:white}.sheet{margin:0}}
+.mast,.foot{display:flex;align-items:center;justify-content:space-between}
+.mast{margin-bottom:13mm}
+.mast img{width:37mm}
+.foot{position:absolute;bottom:10mm;left:18mm;right:18mm;padding-top:4mm;border-top:1px solid #101e3833;font-size:12px;letter-spacing:0}
+h1{font-size:58px;line-height:1.04}
+h2{font-size:42px}
+h3{font-size:21px;margin:0 0 10px}
+p{font-size:16px;line-height:1.55;text-wrap:pretty}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:10mm}
+.cover{background:#ffca23}
+.cover .photo{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:17% 50%;mask-image:linear-gradient(to right,transparent,#000 13%)}
+.cover>div{position:relative}
+.cover .big{width:102mm;margin:17mm 0 43mm}
+.cover p{font-size:19px;margin-top:6mm}
+.cover .eyebrow{margin-bottom:6mm}
+.panel{display:grid;place-items:center;background:#f0f3f9;height:73mm}
+.clear{padding:9mm;border:1px dashed #1246d4aa}
+.clear img{width:86mm}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair .panel{height:36.5mm}
+.pair img{width:45mm}
+.pair .iconOnly img{width:16mm}
+.navy{background:var(--ink);color:white}
+.yellow{background:var(--sun)}
+.blue{background:var(--blue);color:white}
+.copy{display:grid;gap:4mm}
+.swatches{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;margin:9mm 0 0}
+.swatches div{height:45mm;padding:6mm;display:flex;flex-direction:column;justify-content:end;font-size:14px;letter-spacing:0}
+.swatches b{font-size:19px;letter-spacing:-.03em}
+.swatches div:last-child{border:1px solid #dce1ea}
+.type{font-size:46px;font-weight:bold;line-height:1.08;letter-spacing:-.05em;margin:4mm 0}
+.caption{font-size:13px;font-weight:bold;color:var(--blue);letter-spacing:.01em}
+.sign{background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;padding:9mm 12mm;margin-top:9mm;border-bottom:3mm solid var(--sun)}
+.sign img{width:74mm}
+.sign b,.sign span{display:block;font-size:22px;letter-spacing:-.035em}
+.sign span{color:var(--sun);font-size:18px}
+.shelf{background:#ebeff5;display:flex;justify-content:center;align-items:center;padding:6mm}
+.tag{width:91mm;background:white;padding:5mm;border-left:3mm solid var(--blue);box-shadow:0 1mm 2mm #101e3811}
+.tag .line{display:flex;justify-content:space-between;align-items:end}
+.tag b{font-size:19px;display:block}
+.tag small{font-size:14px}
+.tag strong{font-size:35px;line-height:1;letter-spacing:-.06em}
+.tag img{width:8mm}
+.post{position:relative;background:var(--sun);width:118mm;height:118mm;overflow:hidden;padding:9mm;isolation:isolate}
+.post img{width:41mm}
+.post .art{position:absolute;right:-4mm;bottom:-6mm;width:72mm;clip-path:circle(49%);z-index:-1;--x:0%;--y:33.333%}
+.post h2{margin-top:10mm;font-size:38px;line-height:1.04;letter-spacing:-.05em}
+.post .eyebrow{position:absolute;bottom:9mm;font-size:10px}
+.sample{padding-left:5mm;border-left:1mm solid var(--blue)}
+.sample p{margin:2mm 0}
+</style>
+</head>
+<body>
+<section class="sheet cover">
+  <img class="photo" src="../assets/hero.webp" alt="">
+  <div><img class="big" src="solid-market.svg" alt="SOLID MARKET">
+  <div class="eyebrow">Nesvady &nbsp; / &nbsp; Naszvad</div>
+  <h1>Po štetec až<br>do Zámkov?</h1>
+  <p>Farby aj náradie máte poruke.<br>Stačí zájsť na Novozámockú 1.</p></div>
+  <div style="position:absolute;bottom:15mm;font-size:14px;font-weight:bold">Dizajn manuál &nbsp; / &nbsp; Návrh 01</div>
+</section>
+<section class="sheet">
+  <div class="mast"><div class="eyebrow">01 &nbsp; Logo a znak</div><img src="solid-market.svg" alt=""></div>
+  <h2>Písmeno S v tvare matice</h2>
+  <div class="cols" style="grid-template-columns:1.12fr .88fr">
+    <div><div class="panel"><div class="clear"><img src="solid-market.svg" alt="Logo s ochrannou zónou"></div></div></div>
+    <div class="pair">
+      <div class="panel navy"><img src="negativ.svg" alt="Negatív"></div>
+      <div class="panel yellow"><img src="solid-market.svg" alt="Logo na žltom podklade"></div>
+      <div class="panel iconOnly" style="background:#fff;border:1px solid #dce1ea"><img src="znak.svg" alt="Znak"></div>
+      <div class="panel"><img src="mono.svg" alt="Jednofarebné logo"></div>
+    </div>
+  </div>
+  <div class="cols" style="grid-template-columns:1.12fr .88fr">
+    <div><h3>Priestor okolo loga</h3><p>Zo všetkých strán nechajte voľnú aspoň tretinu výšky znaku. Celé logo používajte od šírky 110 px na webe alebo 28 mm v tlači. Zachovajte sklon aj rozostupy písmen.</p></div>
+    <div><h3>Ktorý súbor použiť</h3><p>Na tmavé plochy patrí žlto-biela verzia. Pri jednofarebnej tlači použite mono. Samostatné S sa zmestí na cenovku, do ikony webu aj profilovej fotky.</p></div>
+  </div>
+  <div class="foot"><span>SOLID MARKET &nbsp; / &nbsp; Nesvady</span><span>Dizajn manuál &nbsp; · &nbsp; 02</span></div>
+</section>
+<section class="sheet">
+  <div class="mast"><div class="eyebrow">02 &nbsp; Farby a typografia</div><img src="solid-market.svg" alt=""></div>
+  <h2>Žltá priťahuje pohľad. Modrá vedie k tovaru.</h2>
+  <div class="swatches">
+    <div class="yellow"><b>Žltá</b>#FFCB24</div><div class="blue"><b>Kobaltová</b>#1246D4</div><div class="navy"><b>Atramentová</b>#101E38</div><div><b>Biela</b>#FFFFFF</div>
+  </div>
+  <div class="cols">
+    <div><span class="caption">Montserrat Bold &nbsp; / &nbsp; 700</span><div class="type">Štetec či valček?<br>Ecset vagy henger?</div>
+    <p>Nadpisy, ceny a názvy oddelení píšte tučným rezom. Pri zalomení nechajte predložku vždy pri slove, ku ktorému patrí.</p></div>
+    <div class="copy">
+      <div><span class="caption">Montserrat Medium &nbsp; / &nbsp; 500</span><p style="margin-top:4mm">Na rohy a okraje použite štetec. Na väčšiu stenu si vezmite valček.</p><p style="margin-top:2mm" lang="hu">A sarkokhoz és a szélekhez használjon ecsetet. Nagyobb falfelülethez válasszon hengert.</p></div>
+      <p>Na bielu a žltú plochu patrí tmavý text. Na modré tlačidlo dajte biely nápis. Pred výrobou štítu porovnajte fyzické vzorky farieb pri dennom svetle.</p>
+    </div>
+  </div>
+  <div class="foot"><span>SOLID MARKET &nbsp; / &nbsp; Nesvady</span><span>Dizajn manuál &nbsp; · &nbsp; 03</span></div>
+</section>
+<section class="sheet">
+  <div class="mast"><div class="eyebrow">03 &nbsp; Predajňa</div><img src="solid-market.svg" alt=""></div>
+  <h2>Od vývesného štítu po regál</h2>
+  <div class="sign"><img src="negativ.svg" alt="SOLID MARKET"><div><b>Farby &nbsp; / &nbsp; Náradie &nbsp; / &nbsp; Záhrada &nbsp; / &nbsp; Domácnosť</b><span lang="hu">Festékek &nbsp; / &nbsp; Szerszámok &nbsp; / &nbsp; Kert &nbsp; / &nbsp; Háztartás</span></div></div>
+  <div class="cols">
+    <div>
+      <div class="shelf"><div class="tag">
+        <div class="line"><div><b>Plochý štetec</b><small lang="hu">Lapos ecset</small></div><img src="znak.svg" alt=""></div>
+        <div class="line" style="margin-top:5mm"><small>60 mm &nbsp; · &nbsp; 1 ks / db</small><strong>3,20 €</strong></div>
+      </div></div>
+      <p style="font-size:13px;margin-top:3mm">Vzor cenovky s ilustračnou cenou. Pri tlači použite aktuálne údaje z pokladne.</p>
+    </div>
+    <div class="copy">
+      <div><h3>Čo má byť vidieť z ulice</h3><p>Naľavo nechajte veľké logo. Vpravo uveďte rovnaké štyri oddelenia v oboch jazykoch. Telefón a otváracie hodiny patria na dvere, kde si ich zákazník prečíta zblízka.</p></div>
+      <div><h3>Čo má byť vidieť pri regáli</h3><p>Cenu držte vždy vpravo dole. Názvy nechajte pod sebou a veľkosť uveďte len raz. Pri dlhších názvoch pridajte riadok a zachovajte veľkosť ceny.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>SOLID MARKET &nbsp; / &nbsp; Nesvady</span><span>Dizajn manuál &nbsp; · &nbsp; 04</span></div>
+</section>
+<section class="sheet">
+  <div class="mast"><div class="eyebrow">04 &nbsp; Komunikácia</div><img src="solid-market.svg" alt=""></div>
+  <h2>Jedna otázka zo života v Nesvadoch</h2>
+  <div class="cols" style="grid-template-columns:118mm auto">
+    <div class="post"><img src="solid-market.svg" alt="SOLID MARKET"><h2>Po štetec až<br>do Zámkov?</h2><span class="art"></span><div class="eyebrow">Nesvady</div></div>
+    <div class="copy">
+      <div><h3>Príspevok na Facebook</h3><p>Začnite tým, čo má človek práve rozrobené. Pridajte užitočnú radu a zakončite ju konkrétnou pozvánkou.</p></div>
+      <div class="sample"><span class="caption">SK</span><p>Maľujete cez víkend? Na steny si vezmite valček a na rohy úzky štetec. Pred cestou si zmerajte izbu. Na Novozámockej 1 vám pomôžeme vybrať, koľko farby vziať.</p></div>
+      <div class="sample" lang="hu"><span class="caption">HU</span><p>Egy ecsetért Érsekújvárig? Ha hétvégén fest, a falakhoz válasszon hengert, a sarkokhoz keskeny ecsetet. Mérje le a szobát, és térjen be hozzánk a Novozámocká 1. alá. Segítünk kiszámolni, mennyi festékre lesz szüksége.</p></div>
+      <p style="font-size:14px">Na ďalšej fotke ukážte skutočné štetce z regála. Pred zverejnením overte ponuku aj možnosť poradenstva.</p>
+    </div>
+  </div>
+  <div class="foot"><span>SOLID MARKET &nbsp; / &nbsp; Nesvady</span><span>Dizajn manuál &nbsp; · &nbsp; 05</span></div>
+</section>
+</body></html>
