@@ -4,6 +4,7 @@ const $ = selector => document.querySelector(selector);
 const panel = $('#panel');
 const words = {
   sk:{
+    gallery:'U nás v predajni', enlarge:'Zväčšiť fotku', prevPhoto:'Predchádzajúca fotka', nextPhoto:'Ďalšia fotka',
     home:'Domov', range:'Sortiment', shop:'E-shop', store:'Predajňa', contact:'Kontakt', bag:'Košík', search:'Hľadať', menu:'Menu',
     days:'Po – Pi', sat:'So', sunday:'Nedeľa', closed:'Zatvorené', weekday:'Pondelok – piatok', saturday:'Sobota',
     eyebrow:'Váš obchod v Nesvadoch', title:'Všetko pre dom,<br>dielňu aj <em>záhradu.</em>',
@@ -19,6 +20,7 @@ const words = {
     matches:'Výsledky', find:'Vyhľadať produkt', nav:'Hlavná navigácia', lang:'Jazyk', open:'Zobraziť produkt', counter:'Množstvo', pop:'Obľúbené kategórie', preview:'Ukážka', prev:'Predchádzajúce', next:'Ďalšie'
   },
   hu:{
+    gallery:'Nézzen körül nálunk!', enlarge:'Kép nagyítása', prevPhoto:'Előző kép', nextPhoto:'Következő kép',
     home:'Főoldal', range:'Kínálat', shop:'Webáruház', store:'Üzletünk', contact:'Kapcsolat', bag:'Kosár', search:'Keresés', menu:'Menü',
     days:'H – P', sat:'Szo', sunday:'Vasárnap', closed:'Zárva', weekday:'Hétfő – péntek', saturday:'Szombat',
     eyebrow:'Az Ön boltja Naszvadon', title:'Minden a házhoz,<br>a műhelybe és<br><em>a kertbe.</em>',
@@ -35,6 +37,7 @@ const words = {
   }
 };
 const icons = {
+  expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
   pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
   clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
   phone:'<path d="M3 4q0-1.6 2-1.6h3l2 5-2.5 2a16 16 0 0 0 7 7l2-2.5 5 2v3c0 1.4-.7 2-2 2C11 21 3 13 3 4Z"/>',
@@ -72,7 +75,7 @@ const logo=(dark=false)=>`<a class="logo" href="#domov"><img alt="SOLID MARKET" 
 function header(){
   $('#header').innerHTML=`
     <div class="top"><div class="wrap">
-      <a href="#predajna">${icon('pin')}Novozámocká 1, Nesvady</a>
+      <a href="#navsteva">${icon('pin')}Novozámocká 1, Nesvady</a>
       <a href="#hodiny" class="time">${icon('clock')}${t.days} ${store.hours[0]} <i></i> ${t.sat} ${store.hours[1]}</a>
       <a class="phoneLink" href="tel:${phone}">${icon('phone')}${store.phone}</a>
       <div class="langs" role="group" aria-label="${t.lang}">${['sk','hu'].map(l=>`<button data-lang="${l}" lang="${l}" aria-pressed="${lang===l}">${l.toUpperCase()}</button>`).join('<i></i>')}</div>
@@ -105,7 +108,7 @@ function home(){
         <div class="eyebrow">${t.eyebrow}</div>
         <h1>${t.title}</h1>
         <p>${t.intro}</p>
-        <div class="buttons"><a class="btn" href="#sortiment">${t.browse}${icon('arrow')}</a><a class="btn outline" href="#predajna">${icon('pin')}${t.visit}</a></div>
+        <div class="buttons"><a class="btn" href="#sortiment">${t.browse}${icon('arrow')}</a><a class="btn outline" href="#navsteva">${icon('pin')}${t.visit}</a></div>
       </div>
     </section>
     <section class="wrap section" id="sortiment">
@@ -141,8 +144,87 @@ function shop(){
     <div class="grid">${products.filter(p=>!group||p.category===group.id).map(card).join('')}</div>
   </section>`;
 }
+// Poradie na filmovom páse. Fotku priečelia pridaj na začiatok zoznamu.
+const photos = [
+  {file:'d', wide:true, sk:'Interiérové farby', hu:'Beltéri falfestékek'},
+  {file:'t', sk:'Štetce a valčeky', hu:'Ecsetek és hengerek'},
+  {file:'q', sk:'Dielenské potreby', hu:'Műhelyfelszerelés'},
+  {file:'r', wide:true, sk:'Autolaky a spreje', hu:'Autófestékek és spray-k'},
+  {file:'e', sk:'Brúsne kotúče', hu:'Csiszolókorongok'},
+  {file:'w', sk:'Bazénová chémia', hu:'Medencevegyszerek'},
+  {file:'b', wide:true, sk:'Farby a nátery', hu:'Festékek és bevonatok'},
+  {file:'unnamed', sk:'Tmely a silikóny', hu:'Tömítők és szilikonok'},
+  {file:'c', sk:'Tónovacie farby', hu:'Színezőfestékek'},
+  {file:'a', sk:'Bazény a doplnky', hu:'Medencék és tartozékok'}
+];
+const photoNumber=i=>String(i+1).padStart(2,'0');
+const photoUrl=p=>`assets/predajna/${p.file}.jpg`;
+function photoArrows(){
+  return `<div class="photoArrows">
+    <button class="round" data-step="-1" aria-label="${t.prevPhoto}">${icon('arrow')}</button>
+    <button class="round" data-step="1" aria-label="${t.nextPhoto}">${icon('arrow')}</button>
+  </div>`;
+}
+function gallery(){
+  return `<section class="gallery section" id="predajna" aria-labelledby="galleryTitle">
+    <div class="wrap">
+      <div class="eyebrow">Novozámocká 1 · ${lang==='hu'?'Naszvad':'Nesvady'}</div>
+      <div class="row"><h2 id="galleryTitle">${t.gallery}</h2>${photoArrows()}</div>
+      <div class="film">
+        <div class="frames">${photos.map((p,i)=>`
+          <button class="frame" data-photo="${i}" aria-label="${t.enlarge} – ${p[lang]}">
+            <img loading="lazy" src="${photoUrl(p)}" alt="" width="${p.wide?680:382}" height="510">
+            <span class="caption"><b>${photoNumber(i)}</b>${p[lang]}</span>
+            ${icon('expand')}
+          </button>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function initFilm(){
+  const strip=$('.frames');
+  const prev=$('.gallery [data-step="-1"]'), next=$('.gallery [data-step="1"]');
+  function update(){
+    prev.disabled=strip.scrollLeft<2;
+    next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;
+  }
+  strip.onscroll=update;
+  window.onresize=update;
+  update();
+}
+function moveStrip(step){
+  const strip=$('.frames');
+  const frames=Array.from(strip.children);
+  const target=step>0 ? frames.find(f=>f.offsetLeft>strip.scrollLeft+2)
+    : frames.reverse().find(f=>f.offsetLeft<strip.scrollLeft-2);
+  if(target) strip.scrollTo({left:target.offsetLeft});
+}
+let photoIndex=0;
+function showPhoto(index){
+  photoIndex=(index+photos.length)%photos.length;
+  const p=photos[photoIndex];
+  if(!panel.open){
+    openPanel('viewer',t.gallery,`
+      <img class="fullPhoto" alt="">
+      <div class="photoBar"><div aria-live="polite" aria-atomic="true"></div>${photoArrows()}</div>`);
+    const image=panel.querySelector('.fullPhoto');
+    let start;
+    image.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+    image.ontouchend=e=>{
+      if(!start) return;
+      const end=e.changedTouches[0], dx=end.clientX-start.clientX;
+      if(Math.abs(dx)>Math.max(45,Math.abs(end.clientY-start.clientY))) showPhoto(photoIndex-Math.sign(dx));
+      start=null;
+    };
+  }
+  const image=panel.querySelector('.fullPhoto');
+  image.src=photoUrl(p);
+  image.alt=p[lang];
+  panel.querySelector('.photoBar [aria-live]').innerHTML=`<b>${photoNumber(photoIndex)} / ${photos.length}</b>${p[lang]}`;
+}
 function info(){
-  return `<section id="predajna" class="info"><div class="wrap">
+  return `<section id="navsteva" class="info"><div class="wrap">
     <div><div class="eyebrow">Solid Market</div><h2>${t.stop}</h2>
       <p>${store.address}</p><a class="btn" ${external} href="${store.directions}">${icon('pin')}${t.route}${icon('diagonal')}</a>
     </div>
@@ -159,7 +241,8 @@ function render(){
   document.documentElement.lang=lang;
   document.title=(isShop()?t.shop+' · ':'')+'SOLID MARKET · Nesvady';
   header();
-  $('#main').innerHTML=(isShop()?shop():home())+info();
+  $('#main').innerHTML=(isShop()?shop():home())+gallery()+info();
+  initFilm();
   $('#footer').innerHTML=`<div class="wrap">${logo(true)}<small>© SOLID MARKET Nesvady s.r.o.</small><a ${external} href="${store.facebook}">Facebook ${icon('diagonal')}</a></div>`;
 }
 
@@ -239,8 +322,9 @@ function range(show){
   $('#dropdown').hidden=!show;
   $('[data-act="range"]').setAttribute('aria-expanded',show);
 }
+const anchors=['#predajna','#navsteva','#kontakt','#hodiny','#sortiment'];
 function scrollToRoute(smooth=false){
-  const target=['#predajna','#kontakt','#hodiny','#sortiment'].includes(location.hash)?$(location.hash):null;
+  const target=anchors.includes(location.hash)?$(location.hash):null;
   const behavior=smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant';
   if(target) target.scrollIntoView({behavior});
   else window.scrollTo({top:0,behavior});
@@ -259,6 +343,10 @@ window.addEventListener('popstate',()=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ range(false); menu(false); }
+  if(panel.matches('.viewer[open]') && ['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    showPhoto(photoIndex+(e.key==='ArrowRight'?1:-1));
+  }
 });
 document.addEventListener('click',event=>{
   const el=event.target.closest('button,a');
@@ -275,9 +363,13 @@ document.addEventListener('click',event=>{
     panel.close(); menu(false); range(false);
     navigate(el.getAttribute('href'));
   }else if(data.lang){
-    const anchor=['#kontakt','#predajna','#hodiny','#sortiment'].includes(location.hash);
+    const anchor=anchors.includes(location.hash);
     lang=data.lang; t=words[lang]; save('lang',lang); render();
     if(anchor) scrollToRoute();
+  }else if(data.photo!==undefined) showPhoto(Number(data.photo));
+  else if(data.step){
+    if(panel.open) showPhoto(photoIndex+Number(data.step));
+    else moveStrip(Number(data.step));
   }else if(data.id) detail(product(data.id));
   else if(data.add) updateCart(data.add,(cart[data.add]||0)+(panel.open?quantity:1));
   else if(data.delete) updateCart(data.delete,0);
