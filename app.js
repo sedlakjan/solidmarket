@@ -184,10 +184,15 @@ function gallery(){
 }
 function initFilm(){
   const strip=$('.frames');
+  const film=strip.closest('.film');
   const prev=$('.gallery [data-step="-1"]'), next=$('.gallery [data-step="1"]');
   function update(){
-    prev.disabled=strip.scrollLeft<2;
-    next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;
+    const distance=strip.scrollWidth-strip.clientWidth;
+    const position=strip.scrollLeft;
+    prev.disabled=position<2;
+    next.disabled=position>=distance-2;
+    const progress=prev.disabled?0:next.disabled?1:position/distance;
+    film.style.setProperty('--progress',progress);
   }
   strip.onscroll=update;
   window.onresize=update;
